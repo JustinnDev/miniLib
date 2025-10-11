@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}Perfil de Usuario - Mi Sitio Django{% endblock %}
+
+{% block page_title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <div class="avatar-placeholder">
+                {{ user.username|first|upper }}
+            </div>
+        </div>
+        <div class="profile-info">
+            <h2>{{ user.username }}</h2>
+            <p class="profile-email">{{ user.email }}</p>
+            <p class="profile-join-date">Miembro desde: {{ user.date_joined|date:"d M Y" }}</p>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-section">
+            <h3>Información Personal</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Nombre de usuario:</label>
+                    <span>{{ user.username }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Correo electrónico:</label>
+                    <span>{{ user.email }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Nombre:</label>
+                    <span>
+                        {% if user.first_name %}
+                            {{ user.first_name }}
+                        {% else %}
+                            No especificado
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="info-item">
+                    <label>Apellido:</label>
+                    <span>
+                        {% if user.last_name %}
+                            {{ user.last_name }}
+                        {% else %}
+                            No especificado
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="info-item">
+                    <label>Último acceso:</label>
+                    <span>{{ user.last_login|date:"d M Y H:i" }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Estado:</label>
+                    <span class="status-badge {% if user.is_active %}status-active{% else %}status-inactive{% endif %}">
+                        {% if user.is_active %}Activo{% else %}Inactivo{% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3>Estadísticas</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Publicaciones</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Comentarios</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Seguidores</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Siguiendo</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3>Acciones</h3>
+            <div class="action-buttons">
+                <a href="{% url 'edit_profile' %}" class="btn btn-primary">Editar Perfil</a>
+                <a href="{% url 'change_password' %}" class="btn btn-secondary">Cambiar Contraseña</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'admin:index' %}" class="btn btn-admin">Panel Admin</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3>Actividad Reciente</h3>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon">📝</div>
+                    <div class="activity-content">
+                        <p>Te uniste a la plataforma</p>
+                        <span class="activity-date">{{ user.date_joined|date:"d M Y" }}</span>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">🔐</div>
+                    <div class="activity-content">
+                        <p>Último inicio de sesión</p>
+                        <span class="activity-date">{{ user.last_login|date:"d M Y H:i" }}</span>
+                    </div>
+                </div>
+                <!-- Más actividades pueden agregarse aquí -->
+            </div>
+        </div>
+    </div>
+</div>

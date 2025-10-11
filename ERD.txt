@@ -1,0 +1,36 @@
+
+Planet{
+    user,
+
+    Facilities{
+        Robotic,
+        Shipyard,
+        Research_Lab
+    },
+
+    Supplies{
+        Metal,
+        Crystal,
+        Deuterium,
+        Energy
+    },
+
+    Resources {
+        Metal_Mine,
+        Crystal_Mine,
+        Deuterium_Synthetizer,
+        Solar_Plant
+    },
+
+    Shipyard{
+        Light_Fighter,
+        Cruiser,
+        Cargo
+    },
+
+    Defense{
+        Rocket_Launcher,
+        Light_Laser,
+        Gauss_Cannon
+    }
+}
