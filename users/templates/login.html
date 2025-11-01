@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+
+{% block  content %}
+<form action="" method = "post">
+
+    
+ {% csrf_token %}
+
+ {{form}}
+
+<input type = "submit" value = "submit">
+
+
+</form>
+
+<h1 href = {% url "users:register" %}>
+    Si no tienes cuenta, registrate
+</h1>
+
+{% endblock  %}
+
+
+
+
+
+
+

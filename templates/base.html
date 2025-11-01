@@ -38,9 +38,9 @@
                     <div class="user-info">
                         {% if user.is_authenticated %}
                             <span>Hola, {{ user.username }}</span>
-                            <a href="" class="logout-btn">Cerrar Sesión</a>
+                            <a href={% url "users:logout" %} class="logout-btn">Cerrar Sesión</a>
                         {% else %}
-                            <a href="" class="login-btn">Iniciar Sesión</a>
+                            <a href={% url 'users:login' %} method = "get" class="login-btn">Iniciar Sesión</a>
                         {% endif %}
                     </div>
                 </div>

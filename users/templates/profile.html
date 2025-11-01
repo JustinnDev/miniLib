@@ -89,10 +89,10 @@
         <div class="profile-section">
             <h3>Acciones</h3>
             <div class="action-buttons">
-                <a href="{% url 'edit_profile' %}" class="btn btn-primary">Editar Perfil</a>
-                <a href="{% url 'change_password' %}" class="btn btn-secondary">Cambiar Contraseña</a>
+                <a href="" class="btn btn-primary">Editar Perfil</a>
+                <a href="" class="btn btn-secondary">Cambiar Contraseña</a>
                 {% if user.is_staff %}
-                    <a href="{% url 'admin:index' %}" class="btn btn-admin">Panel Admin</a>
+                    <a href="" class="btn btn-admin">Panel Admin</a>
                 {% endif %}
             </div>
         </div>
@@ -119,3 +119,5 @@
         </div>
     </div>
 </div>
+
+{% endblock %}
